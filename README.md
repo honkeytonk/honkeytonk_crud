@@ -1,4 +1,4 @@
-# RailsCRUD
+# HonkeytonkCRUD
 
 A complete CRUD framework for Rails applications with minimal configuration. Generate full-featured CRUD interfaces with search, filtering, pagination, and automatic form generation in seconds.
 
@@ -19,7 +19,7 @@ A complete CRUD framework for Rails applications with minimal configuration. Gen
 Add this line to your application's Gemfile:
 
 ```ruby
-gem 'rails_crud', path: 'gems/rails_crud'
+gem 'honkeytonk_crud', path: 'gems/honkeytonk_crud'
 ```
 
 And then execute:
@@ -168,7 +168,7 @@ end
 ```ruby
 # app/helpers/application_helper.rb
 module ApplicationHelper
-  include RailsCrudHelper
+  include HonkeytonkCrudHelper
 
   def options_for_filter(filter_field, model_class)
     case filter_field

@@ -1,12 +1,16 @@
 <div class="max-w-4xl mx-auto py-8">
   <div class="bg-white shadow-sm rounded-lg overflow-hidden">
     <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
-      <h1 class="text-2xl font-semibold text-gray-900"><%= model_class.model_name.human %></h1>
+      <h1 class="text-2xl font-semibold text-gray-900">
+        <%= model_class.model_name.human %>
+      </h1>
+
       <div class="flex items-center gap-x-2">
         <%= link_to edit_polymorphic_path(route_scope + [ @record ]), class: 'inline-flex items-center gap-x-2 px-3 py-2 bg-gray-600 text-white text-sm font-semibold rounded-lg hover:bg-gray-700 transition-colors' do %>
           <%= icon "pencil" %>
           <span>Edit</span>
         <% end %>
+
         <%= link_to polymorphic_path(route_scope + [ @record ]), method: :delete, data: { turbo_method: :delete, turbo_confirm: 'Are you sure?' }, class: 'inline-flex items-center gap-x-2 px-3 py-2 bg-red-600 text-white text-sm font-semibold rounded-lg hover:bg-red-700 transition-colors' do %>
           <%= icon "trash" %>
           <span>Delete</span>
@@ -18,15 +22,20 @@
       <dl class="space-y-4">
         <% resource_class.table_fields.each do |field| %>
           <div class="border-b border-gray-100 pb-4 last:border-0">
-            <dt class="text-sm font-medium text-gray-500 mb-1"><%= resource_class.field_label(field) %></dt>
-            <dd class="text-base text-gray-900"><%= resource_class.format_field(@record, field, self, context: :show) %></dd>
+            <dt class="text-sm font-medium text-gray-500 mb-1">
+              <%= resource_class.field_label(field) %>
+            </dt>
+
+            <dd class="text-base text-gray-900">
+              <%= resource_class.format_field(@record, field, self, context: :show) %>
+            </dd>
           </div>
         <% end %>
       </dl>
     </div>
 
     <div class="px-6 py-4 bg-gray-50 border-t border-gray-200">
-      <%= link_to polymorphic_path(route_scope + [ model_class ]), class: 'text-sm font-semibold text-gray-700 hover:text-gray-900' do %>
+      <%= link_to polymorphic_path(route_scope + [ model_class ]), class: 'flex items-center gap-2 text-sm font-semibold text-gray-700 hover:text-gray-900' do %>
         <%= icon "arrow-left" %>
         <span>Back to <%= model_class.model_name.human.pluralize %></span>
       <% end %>

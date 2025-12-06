@@ -1,13 +1,13 @@
-require_relative "lib/rails_crud/version"
+require_relative "lib/honkeytonk_crud/version"
 
 Gem::Specification.new do |spec|
-  spec.name        = "rails_crud"
-  spec.version     = RailsCrud::VERSION
-  spec.authors     = ["Your Name"]
-  spec.email       = ["your.email@example.com"]
-  spec.homepage    = "https://github.com/yourusername/rails_crud"
+  spec.name        = "honkeytonk_crud"
+  spec.version     = HonkeytonkCrud::VERSION
+  spec.authors     = ["Johan André"]
+  spec.email       = ["johan@significantbit.se"]
+  spec.homepage    = "https://github.com/honkeytonk/honkeytonk_crud"
   spec.summary     = "A complete CRUD framework for Rails with minimal configuration"
-  spec.description = "RailsCRUD provides a complete CRUD framework with automatic form generation, search, filtering, pagination, and support for all association types. Just define your resources and you're ready to go!"
+  spec.description = "HonkeytonkCRUD provides a complete CRUD framework with automatic form generation, search, filtering, pagination, and support for all association types. Just define your resources and you're ready to go!"
   spec.license     = "MIT"
 
   spec.metadata["homepage_uri"] = spec.homepage

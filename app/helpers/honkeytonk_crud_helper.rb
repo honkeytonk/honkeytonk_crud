@@ -1,4 +1,4 @@
-module RailsCrudHelper
+module HonkeytonkCrudHelper
   # Generate options for filter dropdowns
   # Override this method in ApplicationHelper to provide custom filter options for specific fields
   def options_for_filter(filter_field, model_class)

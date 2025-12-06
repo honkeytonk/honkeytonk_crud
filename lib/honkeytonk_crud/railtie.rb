@@ -1,6 +1,6 @@
 require "pagy"
 
-module RailsCrud
+module HonkeytonkCrud
   class Railtie < ::Rails::Railtie
     GEM_ROOT = File.expand_path("../..", __dir__)
 
@@ -15,18 +15,18 @@ module RailsCrud
       # Manually require gem classes
       require File.join(GEM_ROOT, "app/controllers/concerns/resourceable.rb")
       require File.join(GEM_ROOT, "app/resources/application_resource.rb")
-      require File.join(GEM_ROOT, "app/helpers/rails_crud_helper.rb")
+      require File.join(GEM_ROOT, "app/helpers/honkeytonk_crud_helper.rb")
       require File.join(GEM_ROOT, "app/controllers/crud_controller.rb")
     end
 
-    initializer "rails_crud.helpers", after: :load_config_initializers do
+    initializer "honkeytonk_crud.helpers", after: :load_config_initializers do
       ActiveSupport.on_load(:action_controller_base) do
-        helper RailsCrudHelper
+        helper HonkeytonkCrudHelper
       end
     end
 
     # Include Pagy method in controllers
-    initializer "rails_crud.pagy" do
+    initializer "honkeytonk_crud.pagy" do
       ActiveSupport.on_load(:action_controller_base) do
         include Pagy::Method
       end

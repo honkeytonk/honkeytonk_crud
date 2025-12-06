@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-RailsCRUD is a Rails engine gem that provides a complete CRUD framework with minimal configuration. It generates full-featured CRUD interfaces with search, filtering, pagination, and automatic form generation.
+HonkeytonkCRUD is a Rails engine gem that provides a complete CRUD framework with minimal configuration. It generates full-featured CRUD interfaces with search, filtering, pagination, and automatic form generation.
 
 ## Core Architecture
 
@@ -36,11 +36,11 @@ The gem uses a **single set of shared views** (`app/views/crud/*.erb`) that dyna
 
 ### Railtie Integration
 
-The `RailsCrud::Railtie` (`lib/rails_crud/railtie.rb`):
+The `HonkeytonkCrud::Railtie` (`lib/honkeytonk_crud/railtie.rb`):
 - Prepends gem views to Rails view path (`config.paths["app/views"].unshift`)
 - Loads gem classes after Rails initialization
 - Includes Pagy pagination in all controllers
-- Makes `RailsCrudHelper` available globally
+- Makes `HonkeytonkCrudHelper` available globally
 
 ## Generator (`lib/generators/crud/crud_generator.rb`)
 
@@ -100,13 +100,51 @@ bundle install
 
 # Test in a host Rails app
 # Add to host app's Gemfile:
-gem 'rails_crud', path: '../path/to/rails_crud'
+gem 'honkeytonk_crud', path: '../path/to/honkeytonk_crud'
 
 # In host app:
 bundle install
+bin/rails generate honkeytonk_crud:install  # Configure Tailwind CSS
 bin/rails generate crud YourModel field:type
 bin/rails db:migrate
 ```
+
+## Tailwind CSS v4 Integration
+
+The gem's views use Tailwind CSS v4 classes. **Critical setup required:**
+
+### Install Generator (`lib/generators/honkeytonk_crud/install/install_generator.rb`)
+
+```bash
+bin/rails generate honkeytonk_crud:install
+```
+
+This generator automatically updates the host app's Tailwind CSS file (typically `app/assets/stylesheets/application.tailwind.css`) using the `@source` directive.
+
+**How it works:**
+1. Finds the Tailwind CSS file (checks `app/assets/stylesheets/application.tailwind.css`, `app/assets/stylesheets/application.css`, `app/assets/stylesheets/tailwind.css`, `app/assets/tailwind/application.css`)
+2. Locates the actual gem installation via `Gem::Specification.find_by_name('honkeytonk_crud')`
+3. Calculates the relative path from the CSS file to the gem's views directory
+4. Inserts `@source` directive with the calculated path after existing `@source` directives or after `@import "tailwindcss"`
+
+Example output:
+```css
+@source '../../../../../.rbenv/versions/3.2.0/lib/ruby/gems/3.2.0/gems/honkeytonk_crud-0.1.0/app/views/**/*.{html,html.erb,erb}';
+```
+
+**Path calculation strategy:**
+- Uses `Gem::Specification` to find exact gem location
+- Fallback to `$LOAD_PATH` search if gem spec not found
+- Last resort: pattern-based glob path
+
+**Why this is needed:**
+- Tailwind v4 uses `@source` directives in CSS files (not config.js like v3)
+- Gem location varies: system gems, rbenv/rvm, local path gems, etc.
+- Without the gem's view paths, Tailwind won't detect classes used in gem views
+- Result: Unstyled views with missing CSS
+
+**Manual configuration:**
+Run `bundle show honkeytonk_crud` to find gem location, then add to CSS file with relative path from CSS file to gem views.
 
 ## Customization Patterns
 
@@ -146,7 +184,7 @@ end
 
 ```ruby
 module ApplicationHelper
-  include RailsCrudHelper
+  include HonkeytonkCrudHelper
 
   def options_for_filter(filter_field, model_class)
     case filter_field

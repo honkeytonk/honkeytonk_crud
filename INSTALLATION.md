@@ -6,13 +6,13 @@
 
 ```ruby
 # For local development (path to gem)
-gem 'rails_crud', path: '../path/to/rails_crud'
+gem 'honkeytonk_crud', path: '../path/to/honkeytonk_crud'
 
 # Or from git (once published)
-# gem 'rails_crud', git: 'https://github.com/yourusername/rails_crud'
+# gem 'honkeytonk_crud', git: 'https://github.com/yourusername/honkeytonk_crud'
 
 # Or from RubyGems (once published)
-# gem 'rails_crud'
+# gem 'honkeytonk_crud'
 ```
 
 ### 2. Install Dependencies
@@ -21,9 +21,35 @@ gem 'rails_crud', path: '../path/to/rails_crud'
 bundle install
 ```
 
-### 3. That's it!
+### 3. Configure Tailwind CSS v4 (Required)
 
-The gem automatically configures itself with zero configuration required!
+The gem's views use Tailwind CSS v4 classes. You need to configure Tailwind to include the gem's views when compiling CSS:
+
+```bash
+bin/rails generate honkeytonk_crud:install
+```
+
+This will automatically update your `app/assets/stylesheets/application.tailwind.css` to include the gem's view paths using the `@source` directive. The generator calculates the correct relative path from your CSS file to the gem's views.
+
+**Manual Configuration** (if the generator doesn't work):
+
+Find where the gem is installed:
+```bash
+bundle show honkeytonk_crud
+```
+
+Then add a `@source` directive to your `app/assets/stylesheets/application.tailwind.css` with the relative path to the gem's views:
+
+```css
+@import "tailwindcss";
+@source '../../../path/to/honkeytonk_crud/app/views/**/*.{html,html.erb,erb}';
+```
+
+Replace `../../../path/to/honkeytonk_crud` with the actual relative path from your CSS file to the gem.
+
+### 4. That's it!
+
+The gem automatically configures itself - no additional setup required!
 
 ## What Gets Configured Automatically
 
@@ -32,7 +58,7 @@ The gem automatically configures itself with zero configuration required!
 - ✅ **CRUD Views** - Shared views automatically available
 - ✅ **CRUD Generator** - `rails generate crud` command ready to use
 - ✅ **Pagy Integration** - Pagination automatically included
-- ✅ **Helpers** - RailsCrudHelper methods available in views
+- ✅ **Helpers** - HonkeytonkCrudHelper methods available in views
 
 ## Quick Start
 
@@ -99,7 +125,7 @@ The gem's ApplicationResource will only be used if you don't define your own.
 ```ruby
 # app/helpers/application_helper.rb
 module ApplicationHelper
-  include RailsCrudHelper
+  include HonkeytonkCrudHelper
 
   # Override gem methods
   def options_for_filter(filter_field, model_class)
@@ -131,12 +157,21 @@ Make sure you have pagy >= 9.0 in your Gemfile:
 gem 'pagy', '~> 43.0'
 ```
 
+### Tailwind Styles Not Applied
+
+If the gem's views appear unstyled:
+
+1. Make sure you ran `bin/rails generate honkeytonk_crud:install` to configure Tailwind
+2. Verify the `@source` directive is in your `app/assets/stylesheets/application.tailwind.css` and points to the gem's views (look for a line containing `honkeytonk_crud/app/views`)
+3. Restart your Tailwind build process: `bin/rails tailwindcss:build` or restart `bin/dev`
+4. If the path looks wrong, check the actual gem location with `bundle show honkeytonk_crud` and update the `@source` path accordingly
+
 ## Upgrading
 
 When upgrading the gem, always run:
 ```bash
-bundle update rails_crud
-bin/rails rails_crud:install:migrations  # If any
+bundle update honkeytonk_crud
+bin/rails honkeytonk_crud:install:migrations  # If any
 ```
 
 ## Support
