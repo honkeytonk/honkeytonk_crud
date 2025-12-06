@@ -23,6 +23,8 @@ Gem::Specification.new do |spec|
   # Rails dependencies
   spec.add_dependency "rails", ">= 7.0"
   spec.add_dependency "pagy", ">= 9.0"
+  spec.add_dependency "simple_form", ">= 5.0"
+  spec.add_dependency "rails_icons", ">= 1.5"
 
   # Development dependencies
   spec.add_development_dependency "rspec-rails"
