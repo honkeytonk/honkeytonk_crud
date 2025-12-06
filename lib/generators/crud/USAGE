@@ -1,0 +1,31 @@
+Description:
+    Generates a complete CRUD resource with model, controller, resource class, and routes.
+    No views are generated - the CrudController provides shared views automatically.
+
+Example:
+    bin/rails generate crud Article title:string body:text published:boolean published_at:datetime
+
+    This will create:
+        Model:       app/models/article.rb
+        Migration:   db/migrate/XXXXXX_create_articles.rb
+        Resource:    app/resources/article_resource.rb
+        Controller:  app/controllers/articles_controller.rb
+        Routes:      resources :articles (added to config/routes.rb)
+
+Options:
+    --skip-migration    Skip migration file generation
+    --skip-model        Skip model file generation
+    --skip-controller   Skip controller file generation
+    --skip-resource     Skip resource file generation
+    --skip-routes       Skip routes injection
+
+The resource class defines:
+    - table_fields: Which fields to display in index tables
+    - permitted_attributes: Which attributes are allowed in forms
+    - per_page: Number of items per page (default: 15)
+
+The controller inherits from CrudController which provides:
+    - index, show, new, create, edit, update, destroy actions
+    - Automatic pagination with Pagy
+    - Shared views that work for all resources
+    - Form rendering with SimpleForm + Tailwind CSS

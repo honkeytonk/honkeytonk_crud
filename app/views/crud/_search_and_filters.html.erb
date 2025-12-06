@@ -1,0 +1,44 @@
+<%#
+  Search and Filter Partial
+
+  Required local variables:
+  - resource_class: The resource class (e.g., BookResource)
+  - model_class: The model class (e.g., Book)
+  - route_scope: Array for polymorphic routing (e.g., [] or [parent_record])
+  - current_params: Hash of current request parameters (params)
+%>
+
+<% if resource_class.searchable_fields.any? || resource_class.filters.any? %>
+  <%= form_with url: polymorphic_path(route_scope + [ model_class ]), method: :get, class: 'flex flex-wrap items-end gap-4' do |f| %>
+    <% if resource_class.searchable_fields.any? %>
+      <div class="flex-1 min-w-[300px]">
+        <label class="block text-sm font-medium text-gray-700 mb-1">Search</label>
+        <div class="relative">
+          <%= f.text_field :q, value: current_params[:q], placeholder: "Search...", class: 'block w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm pl-10' %>
+          <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+            <svg class="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clip-rule="evenodd" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    <% end %>
+
+    <% resource_class.filters.each do |filter_field| %>
+      <div class="min-w-[200px]">
+        <label class="block text-sm font-medium text-gray-700 mb-1"><%= resource_class.field_label(filter_field) %></label>
+        <%= f.select "filters[#{filter_field}]",
+                     options_for_filter(filter_field, model_class),
+                     { include_blank: "All #{resource_class.field_label(filter_field).pluralize}", selected: current_params.dig(:filters, filter_field) },
+                     { class: 'block w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm' } %>
+      </div>
+    <% end %>
+
+    <% if resource_class.searchable_fields.any? || resource_class.filters.any? %>
+      <div class="flex gap-2">
+        <%= f.submit "Apply", class: 'px-4 py-2 bg-gray-800 text-white text-sm font-semibold rounded-lg hover:bg-gray-900 transition-colors' %>
+        <%= link_to "Clear", polymorphic_path(route_scope + [ model_class ]), class: 'px-4 py-2 bg-gray-200 text-gray-700 text-sm font-semibold rounded-lg hover:bg-gray-300 transition-colors' %>
+      </div>
+    <% end %>
+  <% end %>
+<% end %>

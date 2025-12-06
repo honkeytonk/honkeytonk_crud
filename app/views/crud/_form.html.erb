@@ -1,0 +1,27 @@
+<div class="max-w-2xl mx-auto py-8">
+  <%= simple_form_for route_scope + [ @record || model_class.new ] do |f| %>
+    <%= f.error_notification %>
+
+    <div class="space-y-6">
+      <% resource_class.permitted_attributes.each do |attribute| %>
+        <% input_type = resource_class.input_type(attribute, model_class) %>
+        <% if input_type == :select %>
+          <% collection = resource_class.collection_for(attribute, model_class) %>
+          <%= f.input attribute, as: :select, collection: collection, html5: true %>
+        <% elsif input_type == :multi_select %>
+          <% collection = resource_class.collection_for(attribute, model_class) %>
+          <%= f.input attribute, as: :select, collection: collection, input_html: { multiple: true }, html5: true %>
+        <% elsif input_type == :rich_text_area %>
+          <%= f.input attribute, as: :rich_text_area %>
+        <% else %>
+          <%= f.input attribute, as: input_type, html5: true %>
+        <% end %>
+      <% end %>
+    </div>
+
+    <div class="mt-6 flex items-center justify-end gap-x-4">
+      <%= link_to "Cancel", :back, class: "text-sm font-semibold leading-6 text-gray-900" %>
+      <%= f.button :submit %>
+    </div>
+  <% end %>
+</div>

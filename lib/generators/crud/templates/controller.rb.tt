@@ -1,0 +1,6 @@
+<% module_namespacing do -%>
+class <%= controller_class_name %> < CrudController
+  # All CRUD actions are handled by CrudController
+  # Configuration is managed by <%= resource_class_name %>
+end
+<% end -%>

@@ -1,0 +1,29 @@
+require_relative "lib/rails_crud/version"
+
+Gem::Specification.new do |spec|
+  spec.name        = "rails_crud"
+  spec.version     = RailsCrud::VERSION
+  spec.authors     = ["Your Name"]
+  spec.email       = ["your.email@example.com"]
+  spec.homepage    = "https://github.com/yourusername/rails_crud"
+  spec.summary     = "A complete CRUD framework for Rails with minimal configuration"
+  spec.description = "RailsCRUD provides a complete CRUD framework with automatic form generation, search, filtering, pagination, and support for all association types. Just define your resources and you're ready to go!"
+  spec.license     = "MIT"
+
+  spec.metadata["homepage_uri"] = spec.homepage
+  spec.metadata["source_code_uri"] = spec.homepage
+  spec.metadata["changelog_uri"] = "#{spec.homepage}/blob/main/CHANGELOG.md"
+
+  spec.files = Dir.chdir(File.expand_path(__dir__)) do
+    Dir["{app,config,lib}/**/*", "MIT-LICENSE", "Rakefile", "README.md"]
+  end
+
+  spec.require_paths = ["lib"]
+
+  # Rails dependencies
+  spec.add_dependency "rails", ">= 7.0"
+  spec.add_dependency "pagy", ">= 9.0"
+
+  # Development dependencies
+  spec.add_development_dependency "rspec-rails"
+end

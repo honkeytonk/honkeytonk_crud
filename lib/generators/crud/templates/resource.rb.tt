@@ -1,0 +1,7 @@
+<% module_namespacing do -%>
+class <%= resource_class_name %> < ApplicationResource
+  table_fields <%= table_fields %>
+  permitted_attributes <%= permitted_attributes %>
+  per_page 15
+end
+<% end -%>
